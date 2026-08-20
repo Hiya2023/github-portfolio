@@ -8,16 +8,18 @@
    ======================================== */
 
 :root {
-  --heading:#1E293B;
-  --text:#475467;
-  --muted:#667085;
+  --heading:#2C3E50;
+  --text:#546E7A;
+  --muted:#78909C;
 
-  --primary:#2563A6;
-  --primary-hover:#1E4F85;
+  --primary:#5B7C99;
+  --primary-hover:#4A6B87;
 
-  --background:#FAFBFC;
-  --card:#F4F6F8;
-  --border:#E2E8F0;
+  --background:#FDFCFA;
+  --card:#F7F5F2;
+  --border:#E8E4DF;
+  
+  --accent:#8B9BAA;
 }
 
 
@@ -28,6 +30,7 @@
 body {
   background-color: var(--background);
   color: var(--text);
+  line-height: 1.7;
 }
 
 h1,
@@ -37,14 +40,28 @@ h4,
 h5,
 h6 {
   color: var(--heading);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
+
+h1 { font-size: 1.8em; margin-bottom: 0.5em; }
+h2 { font-size: 1.3em; margin-bottom: 0.8em; margin-top: 2em; }
+h3 { font-size: 1.1em; margin-bottom: 0.5em; margin-top: 1.5em; }
 
 p {
   color: var(--text);
+  margin-bottom: 1.2em;
+  font-size: 0.95em;
 }
 
 strong {
   color: var(--heading);
+  font-weight: 600;
+}
+
+em {
+  color: var(--muted);
+  font-style: italic;
 }
 
 
@@ -55,12 +72,14 @@ strong {
 a {
   color: var(--primary);
   text-decoration: none;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: color 0.2s ease;
+  border-bottom: 1px solid transparent;
 }
 
 a:hover,
 a:focus {
   color: var(--primary-hover);
+  border-bottom-color: var(--primary-hover);
 }
 
 
@@ -70,15 +89,23 @@ a:focus {
 
 header h1,
 header h1 a {
-  color: var(--primary) !important;
+  color: var(--heading) !important;
+  font-weight: 700;
 }
 
 header p {
   color: var(--muted);
+  font-size: 0.9em;
+  line-height: 1.5;
 }
 
 header a {
   color: var(--primary);
+  border-bottom: none;
+}
+
+header a:hover {
+  color: var(--primary-hover);
 }
 
 /* Hide duplicate header in main content area */
@@ -99,6 +126,7 @@ section > h2:first-child {
 
 section {
   color: var(--text);
+  padding-top: 1em;
 }
 
 section h1,
@@ -107,11 +135,16 @@ section h3 {
   color: var(--heading);
 }
 
+section p {
+  max-width: 75ch;
+}
+
 hr {
   border: 0;
   height: 1px;
   background: var(--border);
-  margin: 2em 0;
+  margin: 2.5em 0;
+  opacity: 0.6;
 }
 
 
@@ -124,48 +157,57 @@ hr {
   background-color: var(--primary);
   color:#FFFFFF !important;
 
-  padding: 12px 30px;
-  margin: 10px;
+  padding: 10px 26px;
+  margin: 8px;
 
-  border: 1.5px solid var(--primary);
-  border-radius: 6px;
+  border: none;
+  border-radius: 4px;
 
   font-weight: 500;
+  font-size: 0.9em;
   text-decoration: none;
+  letter-spacing: 0.01em;
 
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
 }
 
 .primary-button:hover {
   background-color: var(--primary-hover);
-  border-color: var(--primary-hover);
   color:#FFFFFF !important;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  border-bottom: none;
 }
 
 
 .secondary-button {
   display: inline-block;
-  background-color: transparent;
+  background-color: var(--card);
   color: var(--primary) !important;
 
-  padding: 12px 30px;
-  margin: 10px;
+  padding: 10px 26px;
+  margin: 8px;
 
-  border: 1.5px solid var(--primary);
-  border-radius: 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
 
   font-weight: 500;
+  font-size: 0.9em;
   text-decoration: none;
+  letter-spacing: 0.01em;
 
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
 }
 
 .secondary-button:hover {
-  background-color:#EFF6FF;
-  border-color: var(--primary-hover);
+  background-color: var(--background);
+  border-color: var(--primary);
   color: var(--primary-hover) !important;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  border-bottom: 1px solid var(--primary);
 }
 
 
@@ -175,8 +217,18 @@ hr {
 
 footer {
   color: var(--muted);
+  font-size: 0.85em;
+  margin-top: 3em;
+  padding-top: 2em;
+  border-top: 1px solid var(--border);
+  opacity: 0.8;
 }
 
 footer a {
   color: var(--primary);
+  border-bottom: none;
+}
+
+footer a:hover {
+  color: var(--primary-hover);
 }
